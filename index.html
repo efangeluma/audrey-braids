@@ -1,0 +1,787 @@
+<!-- Tells the browser this file uses modern HTML5 standards -->
+<!DOCTYPE html>
+<!-- Root HTML container; lang="en" sets the document language to English -->
+<html lang="en">
+<!-- <head> stores page setup info, tab title, and CSS links (not shown on the page) -->
+<head>
+  <!-- Sets UTF-8 text encoding so standard letters and emojis render properly -->
+  <meta charset="UTF-8" />
+  <!-- Makes the page scale properly on mobile screens instead of zooming out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Title text that appears on the browser tab -->
+  <title>Audrey's Salon | Home</title>
+  <!-- Loads your external stylesheet from style.css -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Starts an internal <style> block for CSS rules specific to index.html -->
+  <style>
+    /* :root holds CSS custom variables so you can reuse color values easily */
+    :root {
+      /* Darkest background shade variable */
+      --bg-dark: #140818;
+      /* Deep plum background shade variable */
+      --bg-plum: #291032;
+      /* Main hot-pink accent color variable */
+      --accent: #ff5ca8;
+      /* Lighter pink highlight color variable */
+      --accent-soft: #ff9ece;
+      /* Main light text color variable */
+      --text-main: #fff7fb;
+      /* Muted secondary text color variable */
+      --text-muted: #d6b8ca;
+      /* Translucent dark card fill variable */
+      --card-bg: rgba(255, 255, 255, 0.07);
+      /* Subtle pink-tinted border color variable */
+      --card-border: rgba(255, 133, 179, 0.3);
+    }
+
+    /* Styles the <body> when it has the "home-entry" class */
+    body.home-entry {
+      /* Removes default browser margin around the page edges */
+      margin: 0;
+      /* Ensures the background covers at least the full screen height */
+      min-height: 100vh;
+      /* Sets the font family for text inside the body */
+      font-family: "Segoe UI", Arial, sans-serif;
+      /* Sets default text color using the --text-main variable */
+      color: var(--text-main);
+      /* Creates a diagonal gradient from dark to plum to deep violet */
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-plum) 55%, #1b0b24 100%);
+      /* Leaves space at the bottom so content isn't covered by the fixed bottom nav */
+      padding-bottom: 90px;
+    }
+
+    /* Top bar container at the top of the home screen */
+    .topbar {
+      /* Caps width at 1060px on wide screens */
+      max-width: 1060px;
+      /* Centers the container horizontally */
+      margin: 0 auto;
+      /* Adds 20px of inner spacing on all sides */
+      padding: 20px;
+      /* Uses Flexbox to arrange children in a row */
+      display: flex;
+      /* Pushes left and right items to opposite ends */
+      justify-content: space-between;
+      /* Vertically centers items inside the row */
+      align-items: center;
+      /* Adds a 12px gap between flex items */
+      gap: 12px;
+      /* Allows items to wrap onto a second line on narrow screens */
+      flex-wrap: wrap;
+    }
+
+    /* Salon logo/title text in the top bar */
+    .brand-mark {
+      /* Sets font size to 1.15rem (relative to root font size) */
+      font-size: 1.15rem;
+      /* Makes the text bold */
+      font-weight: 700;
+      /* Slightly spreads letters apart */
+      letter-spacing: 0.4px;
+    }
+
+    /* Button used to replay the laptop power-on animation */
+    .replay-btn {
+      /* Vertical 8px, horizontal 14px inner padding */
+      padding: 8px 14px;
+      /* Rounds corners into a pill shape */
+      border-radius: 999px;
+      /* Adds a thin border using the card border variable */
+      border: 1px solid var(--card-border);
+      /* Semi-transparent white fill */
+      background: rgba(255, 255, 255, 0.08);
+      /* Sets button text color */
+      color: var(--text-main);
+      /* Slightly smaller button text */
+      font-size: 0.85rem;
+      /* Semi-bold button label */
+      font-weight: 600;
+      /* Changes cursor to a pointer hand on hover */
+      cursor: pointer;
+      /* Smoothly animates background and transform changes over 0.2s */
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Hover state when the user moves the mouse over .replay-btn */
+    .replay-btn:hover {
+      /* Tints background pink on hover */
+      background: rgba(255, 92, 168, 0.25);
+      /* Nudges the button up 1px */
+      transform: translateY(-1px);
+    }
+
+    /* Outer wrapper for the main hero banner */
+    .hero-wrap {
+      /* Matches the 1060px container width */
+      max-width: 1060px;
+      /* Top 8px, horizontal auto (centered), bottom 24px margin */
+      margin: 8px auto 24px;
+      /* Horizontal padding so cards don't touch screen edges on mobile */
+      padding: 0 20px;
+    }
+
+    /* Main hero card box */
+    .hero-card {
+      /* Translucent card background */
+      background: var(--card-bg);
+      /* Card outline border */
+      border: 1px solid var(--card-border);
+      /* Rounded corners */
+      border-radius: 24px;
+      /* Top/bottom 36px, left/right 26px inner spacing */
+      padding: 36px 26px;
+      /* Centers text inside the hero card */
+      text-align: center;
+      /* Drop shadow for depth */
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Small tag pill above the main headline */
+    .badge {
+      /* Inline-block lets padding and margins apply while staying inline */
+      display: inline-block;
+      /* Inner pill spacing */
+      padding: 6px 14px;
+      /* Pill border radius */
+      border-radius: 999px;
+      /* Soft pink background tint */
+      background: rgba(255, 92, 168, 0.18);
+      /* Light pink border */
+      border: 1px solid rgba(255, 158, 206, 0.45);
+      /* Soft pink text color */
+      color: var(--accent-soft);
+      /* Small label text size */
+      font-size: 0.85rem;
+      /* Semi-bold text */
+      font-weight: 600;
+      /* Space below the badge */
+      margin-bottom: 14px;
+    }
+
+    /* Main headline inside .hero-card */
+    .hero-card h1 {
+      /* Removes default top margin and adds 12px bottom margin */
+      margin: 0 0 12px;
+      /* Responsive size: at least 1.9rem, ideally 4% of viewport width, max 3rem */
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      /* Tighter line spacing for big display text */
+      line-height: 1.15;
+    }
+
+    /* Intro paragraph inside .hero-card */
+    .hero-card p {
+      /* Keeps line length comfortable to read */
+      max-width: 620px;
+      /* Centers paragraph and adds 24px bottom space */
+      margin: 0 auto 24px;
+      /* Muted text color for hierarchy */
+      color: var(--text-muted);
+      /* Comfortable reading line height */
+      line-height: 1.6;
+      /* Standard body text size */
+      font-size: 1rem;
+    }
+
+    /* Row holding the main call-to-action buttons */
+    .cta-row {
+      /* Flexbox row */
+      display: flex;
+      /* Centers buttons horizontally */
+      justify-content: center;
+      /* Space between buttons */
+      gap: 12px;
+      /* Wraps onto next line on small screens */
+      flex-wrap: wrap;
+    }
+
+    /* Shared styles for both primary and secondary CTA links */
+    .cta-primary,
+    .cta-secondary {
+      /* Needed because <a> tags are inline by default */
+      display: inline-block;
+      /* Removes default underline on links */
+      text-decoration: none;
+      /* Button-like padding */
+      padding: 12px 24px;
+      /* Pill shape */
+      border-radius: 999px;
+      /* Bold button label */
+      font-weight: 700;
+      /* Button text size */
+      font-size: 0.95rem;
+      /* Smooth hover lift */
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* Primary pink gradient button */
+    .cta-primary {
+      /* Pink-to-magenta gradient fill */
+      background: linear-gradient(135deg, #ff4d94, #b81466);
+      /* Crisp white text */
+      color: #ffffff;
+      /* Pink glow shadow */
+      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+    }
+
+    /* Secondary glass-style button */
+    .cta-secondary {
+      /* Subtle translucent fill */
+      background: rgba(255, 255, 255, 0.1);
+      /* Light text */
+      color: var(--text-main);
+      /* Matching card border */
+      border: 1px solid var(--card-border);
+    }
+
+    /* Slight upward lift when hovering either CTA button */
+    .cta-primary:hover,
+    .cta-secondary:hover {
+      /* Moves element up 2px */
+      transform: translateY(-2px);
+    }
+
+    /* Grid container for quick-navigation cards */
+    .quick-grid {
+      /* Matches page container max width */
+      max-width: 1060px;
+      /* Centers grid horizontally */
+      margin: 0 auto;
+      /* Horizontal page padding */
+      padding: 0 20px;
+      /* Uses CSS Grid layout */
+      display: grid;
+      /* Creates responsive columns at least 220px wide that fill available space */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      /* Gap between grid cards */
+      gap: 16px;
+    }
+
+    /* Each clickable navigation card inside .quick-grid */
+    .quick-link {
+      /* Makes the whole card clickable as a block */
+      display: block;
+      /* Removes link underline */
+      text-decoration: none;
+      /* Light text color */
+      color: var(--text-main);
+      /* Translucent card background */
+      background: var(--card-bg);
+      /* Subtle border */
+      border: 1px solid var(--card-border);
+      /* Rounded corners */
+      border-radius: 18px;
+      /* Inner spacing */
+      padding: 20px;
+      /* Smooth hover transition */
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Hover effect for quick-navigation cards */
+    .quick-link:hover {
+      /* Lifts card up 3px */
+      transform: translateY(-3px);
+      /* Highlights border in bright pink */
+      border-color: var(--accent);
+    }
+
+    /* Heading inside each quick-navigation card */
+    .quick-link h2 {
+      /* Removes top margin, adds 6px bottom margin */
+      margin: 0 0 6px;
+      /* Card heading size */
+      font-size: 1.15rem;
+      /* Left-aligns heading text */
+      text-align: left;
+    }
+
+    /* Subtitle link hint inside each quick-navigation card */
+    .quick-link span {
+      /* Soft pink text color */
+      color: var(--accent-soft);
+      /* Smaller hint text size */
+      font-size: 0.9rem;
+    }
+
+    /* Full-screen overlay that holds the laptop power-on animation */
+    .boot-overlay {
+      /* Fixes overlay relative to the browser window */
+      position: fixed;
+      /* Shorthand for top: 0; right: 0; bottom: 0; left: 0; */
+      inset: 0;
+      /* Places overlay above normal page content */
+      z-index: 999;
+      /* Radial spotlight gradient starting at the top */
+      background: radial-gradient(circle at top, #271030 0%, #0b050e 75%);
+      /* Centers the laptop vertically and horizontally */
+      display: flex;
+      /* Stacks laptop parts vertically */
+      flex-direction: column;
+      /* Horizontal centering */
+      align-items: center;
+      /* Vertical centering */
+      justify-content: center;
+      /* Outer screen padding */
+      padding: 20px;
+      /* Smooth fade-out when dismissed */
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    /* State class added by JS once booting finishes */
+    .boot-overlay.is-done {
+      /* Makes overlay transparent */
+      opacity: 0;
+      /* Hides it from accessibility/layout visibility after fade */
+      visibility: hidden;
+      /* Prevents clicks from hitting anything on the hidden overlay */
+      pointer-events: none;
+    }
+
+    /* Outer lid/bezel around the laptop display */
+    .laptop-lid {
+      /* Responsive width: up to 540px or 92% of viewport width */
+      width: min(540px, 92vw);
+      /* Dark metallic bezel color */
+      background: #1a181d;
+      /* Subtle lid border */
+      border: 2px solid #3c3642;
+      /* Rounded top corners, flatter bottom hinge edge */
+      border-radius: 18px 18px 8px 8px;
+      /* Padding framing the screen */
+      padding: 14px 14px 18px;
+      /* Deep shadow behind the laptop */
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      /* Positioning context for child elements */
+      position: relative;
+    }
+
+    /* Small webcam indicator dot at top center of the lid */
+    .laptop-camera {
+      /* Dot width and height */
+      width: 7px;
+      height: 7px;
+      /* Makes a circle */
+      border-radius: 50%;
+      /* Green indicator color */
+      background: #39ff88;
+      /* Slightly dimmed */
+      opacity: 0.7;
+      /* Centers dot and adds spacing below */
+      margin: 0 auto 10px;
+    }
+
+    /* Screen area inside the laptop lid */
+    .laptop-screen {
+      /* Very dark screen background */
+      background: #070509;
+      /* Slightly rounded inner display corners */
+      border-radius: 10px;
+      /* Minimum screen height */
+      min-height: 250px;
+      /* Inner screen spacing */
+      padding: 28px 20px;
+      /* Flex column to center boot text and bar */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      /* Positioning context for the scanline pseudo-element */
+      position: relative;
+      /* Clips scanline animation inside the screen box */
+      overflow: hidden;
+      /* Plays "screenPowerOn" over 1.4s and stays at final keyframe ("forwards") */
+      animation: screenPowerOn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Virtual scanline beam that sweeps down the screen as it turns on */
+    .laptop-screen::after {
+      /* Required for ::after pseudo-elements to render */
+      content: "";
+      /* Covers the full .laptop-screen area */
+      position: absolute;
+      inset: 0;
+      /* Transparent top/bottom with a soft pink glow band in the middle */
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 158, 206, 0.14) 50%,
+        transparent 100%
+      );
+      /* Starts above the screen */
+      transform: translateY(-100%);
+      /* Sweeps downward over 1.25s after a 0.2s delay */
+      animation: scanSweep 1.25s ease-out 0.2s forwards;
+      /* Lets clicks pass through */
+      pointer-events: none;
+    }
+
+    /* Salon title displayed inside the booting laptop screen */
+    .boot-logo {
+      /* Responsive logo size */
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      /* Extra-bold weight */
+      font-weight: 800;
+      /* Letter spacing */
+      letter-spacing: 0.6px;
+      /* Starts invisible before animation kicks in */
+      opacity: 0;
+      /* Starts slightly scaled down */
+      transform: scale(0.94);
+      /* Fades/scales in after a 0.45s delay */
+      animation: textWake 0.7s ease 0.45s forwards;
+    }
+
+    /* Status line below the boot logo */
+    .boot-status {
+      /* Spacing above status text */
+      margin-top: 12px;
+      /* Monospace font for a tech/boot feel */
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      /* Small status text */
+      font-size: 0.85rem;
+      /* Soft pink text */
+      color: var(--accent-soft);
+      /* Starts hidden before wake animation */
+      opacity: 0;
+      /* Fades in at 0.75s */
+      animation: textWake 0.6s ease 0.75s forwards;
+    }
+
+    /* Outer track for the loading bar */
+    .boot-bar-track {
+      /* Bar width: up to 260px or 70% of container */
+      width: min(260px, 70%);
+      /* Thin bar height */
+      height: 5px;
+      /* Faint white track background */
+      background: rgba(255, 255, 255, 0.12);
+      /* Pill rounding */
+      border-radius: 999px;
+      /* Clips inner fill bar cleanly */
+      overflow: hidden;
+      /* Spacing above bar */
+      margin-top: 18px;
+      /* Starts hidden */
+      opacity: 0;
+      /* Appears at 0.7s */
+      animation: textWake 0.4s ease 0.7s forwards;
+    }
+
+    /* Inner animated progress fill inside .boot-bar-track */
+    .boot-bar-fill {
+      /* Matches track height */
+      height: 100%;
+      /* Starts at 0% width */
+      width: 0%;
+      /* Pink-to-light-pink gradient bar */
+      background: linear-gradient(90deg, #ff5ca8, #ffd1e8);
+      /* Rounded bar ends */
+      border-radius: 999px;
+      /* Animates width from 0% to 100% starting at 0.75s */
+      animation: bootLoad 1.35s ease-in-out 0.75s forwards;
+    }
+
+    /* Laptop base/hinge strip beneath the screen */
+    .laptop-base {
+      /* Slightly wider than the lid for realistic laptop proportions */
+      width: min(610px, 98vw);
+      /* Slim base height */
+      height: 16px;
+      /* Horizontal metallic shading across the base */
+      background: linear-gradient(90deg, #28242c, #433c4a, #28242c);
+      /* Rounded bottom corners */
+      border-radius: 0 0 14px 14px;
+      /* Shadow under the base */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      /* Positioning context for the lid-opening notch */
+      position: relative;
+    }
+
+    /* Small center notch on the front edge of the laptop base */
+    .laptop-base::before {
+      /* Required for ::before pseudo-element */
+      content: "";
+      /* Positioned at top center of .laptop-base */
+      position: absolute;
+      top: 0;
+      left: 50%;
+      /* Centers horizontally around its own midpoint */
+      transform: translateX(-50%);
+      /* Notch dimensions */
+      width: 76px;
+      height: 5px;
+      /* Dark recess color */
+      background: #17141a;
+      /* Rounded bottom corners on the notch */
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Button to skip the startup animation immediately */
+    .skip-boot-btn {
+      /* Space below the laptop */
+      margin-top: 16px;
+      /* No button background */
+      background: none;
+      /* No button border */
+      border: none;
+      /* Muted text color */
+      color: var(--text-muted);
+      /* Small text size */
+      font-size: 0.85rem;
+      /* Underline so it reads as an action link */
+      text-decoration: underline;
+      /* Pointer cursor on hover */
+      cursor: pointer;
+    }
+
+    /* Keyframe animation: simulates the laptop display powering on */
+    @keyframes screenPowerOn {
+      /* Starts very dim ("off") */
+      0% {
+        filter: brightness(0.08);
+        box-shadow: inset 0 0 0 rgba(255, 92, 168, 0);
+      }
+      /* Brief bright backlight surge as display wakes up */
+      45% {
+        filter: brightness(1.18);
+        box-shadow: inset 0 0 28px rgba(255, 92, 168, 0.25);
+      }
+      /* Settles to normal brightness with subtle inner glow */
+      100% {
+        filter: brightness(1);
+        box-shadow: inset 0 0 18px rgba(255, 92, 168, 0.15);
+      }
+    }
+
+    /* Keyframe animation: moves the scanline from top to bottom */
+    @keyframes scanSweep {
+      /* Starts above top edge */
+      0% {
+        transform: translateY(-100%);
+      }
+      /* Finishes past bottom edge */
+      100% {
+        transform: translateY(120%);
+      }
+    }
+
+    /* Keyframe animation: fades text/elements in and nudges them up slightly */
+    @keyframes textWake {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Keyframe animation: fills the loading bar across the screen */
+    @keyframes bootLoad {
+      0% {
+        width: 0%;
+      }
+      65% {
+        width: 72%;
+      }
+      100% {
+        width: 100%;
+      }
+    }
+
+    /* Accessibility media query: disables motion if the user's OS requests reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .laptop-screen,
+      .laptop-screen::after,
+      .boot-logo,
+      .boot-status,
+      .boot-bar-track,
+      .boot-bar-fill {
+        animation: none !important;
+        opacity: 1 !important;
+        width: 100% !important;
+        transform: none !important;
+      }
+    }
+  </style>
+<!-- Ends the <head> section -->
+</head>
+
+<!-- Starts the visible page body with the "home-entry" class -->
+<body class="home-entry">
+  <!-- Full-screen overlay containing the laptop startup animation -->
+  <div id="bootOverlay" class="boot-overlay" role="dialog" aria-label="Laptop startup animation">
+    <!-- Laptop screen housing -->
+    <div class="laptop-lid">
+      <!-- Top webcam dot; aria-hidden hides decorative dot from screen readers -->
+      <div class="laptop-camera" aria-hidden="true"></div>
+      <!-- Glowing screen panel -->
+      <div class="laptop-screen">
+        <!-- Brand name appearing on boot -->
+        <div class="boot-logo">Audrey's Salon ✨</div>
+        <!-- Status message updated by JavaScript -->
+        <div id="bootStatus" class="boot-status">Powering on display...</div>
+        <!-- Progress bar container -->
+        <div class="boot-bar-track" aria-hidden="true">
+          <!-- Animated progress bar fill -->
+          <div class="boot-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Laptop base below the screen -->
+    <div class="laptop-base" aria-hidden="true"></div>
+    <!-- Button allowing visitors to skip straight to the home screen -->
+    <button id="skipBootBtn" class="skip-boot-btn" type="button">Skip intro</button>
+  </div>
+
+  <!-- Top navigation/header bar for the home screen -->
+  <header class="topbar">
+    <!-- Brand name on the left -->
+    <div class="brand-mark">Audrey's Salon ✨</div>
+    <!-- Button on the right that replays the startup animation -->
+    <button id="replayBootBtn" class="replay-btn" type="button">⚡ Replay Power-On</button>
+  </header>
+
+  <!-- Main content area of the home screen -->
+  <main>
+    <!-- Hero section wrapper -->
+    <section class="hero-wrap">
+      <!-- Hero card container -->
+      <div class="hero-card">
+        <!-- Small category highlight pill -->
+        <div class="badge">Hair • Nails • Appointments</div>
+        <!-- Primary page headline -->
+        <h1>Styled With Care. Booked in Seconds.</h1>
+        <!-- Short welcome description -->
+        <p>
+          Welcome to Audrey's Salon. Browse signature braiding and nail styles, check weekly
+          specials, or reserve your appointment time online.
+        </p>
+        <!-- Action buttons container -->
+        <div class="cta-row">
+          <!-- Link to home.html (services & offers view) -->
+          <a class="cta-primary" href="home.html">Explore Services</a>
+          <!-- Link to booking.html -->
+          <a class="cta-secondary" href="booking.html">Book Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid of quick-access cards linking to pages in your site -->
+    <section class="quick-grid" aria-label="Quick navigation">
+      <!-- Card link to services & offers page -->
+      <a class="quick-link" href="home.html">
+        <h2>Services &amp; Offers</h2>
+        <span>View featured styles &amp; deals →</span>
+      </a>
+      <!-- Card link to hair services page -->
+      <a class="quick-link" href="hair.html">
+        <h2>Hair Styling</h2>
+        <span>Braids &amp; protective looks →</span>
+      </a>
+      <!-- Card link to nails services page -->
+      <a class="quick-link" href="nails.html">
+        <h2>Nail Care</h2>
+        <span>Sets, art &amp; polish →</span>
+      </a>
+      <!-- Card link to appointment booking page -->
+      <a class="quick-link" href="booking.html">
+        <h2>Book Now</h2>
+        <span>Pick a date &amp; time →</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Fixed bottom navigation bar styled in style.css -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <!-- Link back to index.html -->
+    <a href="index.html">Home</a>
+    <!-- Link to booking.html -->
+    <a href="booking.html">Booking</a>
+    <!-- Link to home.html -->
+    <a href="home.html">Services</a>
+  </nav>
+
+  <!-- Starts inline JavaScript to control the boot animation timers and buttons -->
+  <script>
+    // Grabs the overlay element by ID and locks the variable with "const"
+    const bootOverlay = document.getElementById("bootOverlay");
+    // Grabs the status text element by ID
+    const bootStatus = document.getElementById("bootStatus");
+    // Grabs the "Skip intro" button by ID
+    const skipBootBtn = document.getElementById("skipBootBtn");
+    // Grabs the "Replay Power-On" button by ID
+    const replayBootBtn = document.getElementById("replayBootBtn");
+
+    // Stores timeout IDs with "let" because these timers are started and cleared repeatedly
+    let statusTimer = null;
+    // Stores the timeout ID for hiding the overlay
+    let hideTimer = null;
+
+    // Helper function to cancel any active timers so they don't fire out of order
+    function clearBootTimers() {
+      // Checks if statusTimer currently holds an active timer ID
+      if (statusTimer) {
+        // Cancels the scheduled status text change
+        clearTimeout(statusTimer);
+        // Resets variable back to null
+        statusTimer = null;
+      }
+      // Checks if hideTimer currently holds an active timer ID
+      if (hideTimer) {
+        // Cancels the scheduled overlay dismissal
+        clearTimeout(hideTimer);
+        // Resets variable back to null
+        hideTimer = null;
+      }
+    }
+
+    // Immediately hides the laptop boot overlay and cleans up timers
+    function finishBoot() {
+      // Clears any pending timers first
+      clearBootTimers();
+      // Adds "is-done" class to trigger the CSS fade-out
+      bootOverlay.classList.add("is-done");
+    }
+
+    // Runs or restarts the laptop screen power-on sequence
+    function startBootSequence() {
+      // Cancels any previous timers if Replay was clicked mid-animation
+      clearBootTimers();
+
+      // Sets initial status message
+      bootStatus.textContent = "Powering on display...";
+      // Removes "is-done" so the overlay is visible again
+      bootOverlay.classList.remove("is-done");
+
+      // Forces the browser to recalculate layout ("reflow") so CSS animations restart from 0%
+      void bootOverlay.offsetWidth;
+
+      // Schedules a status text update after 1150ms (1.15 seconds)
+      statusTimer = setTimeout(() => {
+        // Updates text inside #bootStatus
+        bootStatus.textContent = "Loading salon studio...";
+      }, 1150);
+
+      // Schedules hiding the overlay after 2350ms (2.35 seconds)
+      hideTimer = setTimeout(() => {
+        // Calls finishBoot() to fade out the laptop screen
+        finishBoot();
+      }, 2350);
+    }
+
+    // Listens for a click on "Skip intro" and runs finishBoot
+    skipBootBtn.addEventListener("click", finishBoot);
+    // Listens for a click on "Replay Power-On" and runs startBootSequence
+    replayBootBtn.addEventListener("click", startBootSequence);
+
+    // Starts the power-on sequence automatically when the script runs on page load
+    startBootSequence();
+  // Ends the <script> block
+  </script>
+<!-- Ends the <body> -->
+</body>
+<!-- Ends the HTML document -->
+</html>
